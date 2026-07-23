@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "surface",
+  "id": "asphalt",
+  "display_name": "Asphalt",
+  "description": "Default laboratory road surface.",
+  "modifiers": {"speed_multiplier": 1.0, "grip_multiplier": 1.0, "flow_multiplier": 1.0, "stability_multiplier": 1.0, "rolling_drag_multiplier": 1.0, "brake_multiplier": 1.0},
+  "condition_response": {"wet_grip_multiplier": 0.76, "snow_grip_multiplier": 0.58, "freeze_grip_multiplier": 0.42, "water_drag_gain": 4.0},
+  "color": "1b232c"
+}

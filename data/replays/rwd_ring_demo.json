@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "id": "rwd_ring_controlled_right_v1",
+  "description": "Input-only demonstration migrated from Project B: accelerate, initiate right, countersteer, balance throttle, release.",
+  "segments": [
+    {"ticks": 60, "throttle": 1.0, "steer": 0.0, "drift": false, "jump": false},
+    {"ticks": 18, "throttle": 0.72, "steer": 0.68, "drift": true, "jump": false},
+    {"ticks": 24, "throttle": 0.64, "steer": -0.08, "drift": true, "jump": false},
+    {"ticks": 16, "throttle": 0.66, "steer": 0.45, "drift": true, "jump": false},
+    {"ticks": 36, "throttle": 0.62, "steer": -0.15, "drift": true, "jump": false},
+    {"ticks": 24, "throttle": 0.0, "steer": -0.12, "drift": false, "jump": false},
+    {"ticks": 75, "throttle": 0.0, "steer": 0.0, "drift": false, "jump": false}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "rwd_ring_controlled_right_v1",
+  "segments": [
+    {"ticks": 60, "throttle": 1.0, "steer": 0.0, "drift": false, "jump": false},
+    {"ticks": 18, "throttle": 0.72, "steer": 0.68, "drift": true, "jump": false}
+  ]
+}
+

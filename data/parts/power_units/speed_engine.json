@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "part",
+  "id": "speed_engine",
+  "slot": "power_unit",
+  "display_name": "Speed Engine",
+  "description": "Higher maximum speed with slower recovery.",
+  "stat_modifiers": {"weight": 3.0, "acceleration": -2.5, "top_speed": 4.0, "grip": 0.0, "handling": -0.02, "drift": 0.0}
+}
+

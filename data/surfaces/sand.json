@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "surface",
+  "id": "sand",
+  "display_name": "Sand",
+  "description": "Loose high-drag surface with obvious drive slip and weak braking response.",
+  "modifiers": {"speed_multiplier": 0.62, "grip_multiplier": 0.44, "flow_multiplier": 0.72, "stability_multiplier": 0.5, "rolling_drag_multiplier": 2.7, "brake_multiplier": 0.55},
+  "condition_response": {"wet_grip_multiplier": 1.08, "snow_grip_multiplier": 0.74, "freeze_grip_multiplier": 0.58, "water_drag_gain": 6.0},
+  "color": "b99762"
+}

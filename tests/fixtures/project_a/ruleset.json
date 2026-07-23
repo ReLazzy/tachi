@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "id": "official.lan-lab.v1",
+  "version": "0.1.0",
+  "display_name": "Project A Rules",
+  "description": "Project A ruleset fixture.",
+  "limits": {
+    "max_players": 8,
+    "minimum_weight": 70, "maximum_weight": 150,
+    "minimum_acceleration": 8, "maximum_acceleration": 24,
+    "minimum_top_speed": 24, "maximum_top_speed": 48,
+    "minimum_grip": 0.45, "maximum_grip": 1.35,
+    "minimum_handling": 0.45, "maximum_handling": 1.35,
+    "minimum_drift": 0.45, "maximum_drift": 1.35
+  },
+  "allowed_vehicle_bases": ["light", "balanced", "heavy"],
+  "allowed_parts": {"wheels": ["grip_wheels", "drift_wheels"], "power_units": ["sprint_engine", "speed_engine"]}
+}
+

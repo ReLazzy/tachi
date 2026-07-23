@@ -1,0 +1,7 @@
+{
+  "id": "oval_ring",
+  "display_name": "Oval Ring",
+  "description": "Project A map fixture.",
+  "scene": "res://scenes/maps/oval_ring.tscn"
+}
+

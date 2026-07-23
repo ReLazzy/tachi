@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "id": "official.lan-lab.v1",
+  "version": "0.1.0",
+  "display_name": "Project B Rules",
+  "max_players": 8,
+  "stat_limits": {
+    "weight": [70.0, 150.0], "acceleration": [8.0, 24.0], "top_speed": [24.0, 48.0],
+    "grip": [0.45, 1.35], "handling": [0.45, 1.35], "drift": [0.45, 1.35]
+  },
+  "allowed_vehicle_bases": ["light", "balanced", "heavy"],
+  "allowed_parts": {"wheels": ["grip_wheels", "drift_wheels"], "power_unit": ["sprint_engine", "speed_engine"]}
+}
+

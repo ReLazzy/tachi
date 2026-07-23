@@ -1,0 +1,26 @@
+# Godot-generated cache and imported translations.
+.godot/
+*.translation
+
+# Local runtime/development output.
+/telemetry/
+/replays/
+*.log
+
+# Local editor integration; not part of the game/runtime.
+/addons/godot_mcp/
+
+# Local exports.
+/builds/
+/exports/
+
+# Environment files may contain credentials.
+.env
+.env.*
+!.env.example
+
+# Operating-system and editor noise.
+.DS_Store
+Thumbs.db
+*~
+*.swp

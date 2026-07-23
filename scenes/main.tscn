@@ -1,0 +1,913 @@
+[gd_scene load_steps=44 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/kart/local_kart.tscn" id="2_kart"]
+[ext_resource type="Script" path="res://scripts/ui/physics_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/telemetry/physics_telemetry_recorder.gd" id="4_recorder"]
+[ext_resource type="Script" path="res://scripts/ui/throttle_indicator.gd" id="5_throttle"]
+[ext_resource type="Script" path="res://scripts/presentation/skid_mark_renderer.gd" id="6_skid"]
+[ext_resource type="Script" path="res://scripts/ui/driving_feel_panel.gd" id="7_feel"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(80, 0.5, 180)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(80, 0.5, 180)
+
+[sub_resource type="StandardMaterial3D" id="Material_asphalt"]
+albedo_color = Color(0.16, 0.19, 0.23, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Material_gravel"]
+albedo_color = Color(0.38, 0.28, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape_surface_patch"]
+size = Vector3(14, 0.18, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_surface_patch"]
+size = Vector3(14, 0.025, 20)
+
+[sub_resource type="StandardMaterial3D" id="Material_sand"]
+albedo_color = Color(0.64, 0.48, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_snow"]
+albedo_color = Color(0.7, 0.82, 0.88, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Material_ice"]
+albedo_color = Color(0.2, 0.48, 0.65, 1)
+metallic = 0.18
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Material_water"]
+transparency = 1
+albedo_color = Color(0.08, 0.38, 0.55, 0.78)
+roughness = 0.12
+
+[sub_resource type="BoxShape3D" id="BoxShape_ramp"]
+size = Vector3(14, 0.6, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+size = Vector3(14, 0.6, 18)
+
+[sub_resource type="StandardMaterial3D" id="Material_ramp"]
+albedo_color = Color(0.13, 0.18, 0.23, 1)
+roughness = 0.82
+emission_enabled = true
+emission = Color(0.02, 0.14, 0.2, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape_bump"]
+size = Vector3(14, 0.28, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bump"]
+size = Vector3(14, 0.28, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_hill_long"]
+size = Vector3(12, 0.5, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hill_long"]
+size = Vector3(12, 0.5, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape_hill_curve"]
+size = Vector3(12, 0.5, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hill_curve"]
+size = Vector3(12, 0.5, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape_hill_platform"]
+size = Vector3(32, 0.5, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hill_platform"]
+size = Vector3(32, 0.5, 16)
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_lab"]
+sky_top_color = Color(0.012, 0.025, 0.065, 1)
+sky_horizon_color = Color(0.055, 0.075, 0.14, 1)
+ground_bottom_color = Color(0.006, 0.009, 0.018, 1)
+ground_horizon_color = Color(0.025, 0.035, 0.07, 1)
+
+[sub_resource type="Sky" id="Sky_lab"]
+sky_material = SubResource("SkyMaterial_lab")
+
+[sub_resource type="Environment" id="Environment_lab"]
+background_mode = 2
+sky = SubResource("Sky_lab")
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.32, 0.5, 1)
+ambient_light_energy = 0.34
+reflected_light_source = 2
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.12, 0.17, 0.3, 1)
+fog_light_energy = 0.28
+fog_density = 0.0022
+
+[sub_resource type="BoxShape3D" id="BoxShape_side_wall"]
+size = Vector3(1.2, 1.6, 180)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side_wall"]
+size = Vector3(1.2, 1.6, 180)
+
+[sub_resource type="BoxShape3D" id="BoxShape_end_wall"]
+size = Vector3(160, 1.6, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_end_wall"]
+size = Vector3(160, 1.6, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Material_barrier"]
+albedo_color = Color(0.055, 0.09, 0.13, 1)
+metallic = 0.35
+roughness = 0.42
+emission_enabled = true
+emission = Color(0.02, 0.22, 0.32, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Material_marking"]
+albedo_color = Color(0.32, 0.85, 1, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.08, 0.48, 0.75, 1)
+emission_energy_multiplier = 1.7
+
+[sub_resource type="StandardMaterial3D" id="Material_tire_marks"]
+transparency = 1
+albedo_color = Color(0.015, 0.018, 0.022, 0.78)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_transition"]
+size = Vector3(0.22, 0.025, 178)
+
+[sub_resource type="BoxMesh" id="BoxMesh_start"]
+size = Vector3(62, 0.025, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dash"]
+size = Vector3(0.28, 0.026, 5)
+
+[sub_resource type="TorusMesh" id="TorusMesh_skidpad"]
+inner_radius = 13.6
+outer_radius = 14.0
+rings = 64
+ring_segments = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud"]
+bg_color = Color(0.025, 0.04, 0.065, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.52, 0.75, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_feel"]
+bg_color = Color(0.025, 0.04, 0.065, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.72, 0.9, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lab")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.523599, 0)
+light_color = Color(0.48, 0.62, 1, 1)
+light_energy = 0.62
+shadow_enabled = true
+
+[node name="SkyFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(0.610865, 2.26893, 0)
+light_color = Color(0.18, 0.34, 0.7, 1)
+light_energy = 0.16
+
+[node name="PracticalWarmSouth" type="OmniLight3D" parent="."]
+position = Vector3(-40, 6, 52)
+light_color = Color(1, 0.52, 0.23, 1)
+light_energy = 5.0
+omni_range = 28.0
+shadow_enabled = true
+
+[node name="PracticalCyanMiddle" type="OmniLight3D" parent="."]
+position = Vector3(-40, 7, 2)
+light_color = Color(0.18, 0.72, 1, 1)
+light_energy = 5.5
+omni_range = 32.0
+
+[node name="PracticalVioletRing" type="OmniLight3D" parent="."]
+position = Vector3(-38, 8, -48)
+light_color = Color(0.54, 0.3, 1, 1)
+light_energy = 6.0
+omni_range = 34.0
+shadow_enabled = true
+
+[node name="PracticalWarmGravel" type="OmniLight3D" parent="."]
+position = Vector3(40, 7, 15)
+light_color = Color(1, 0.48, 0.18, 1)
+light_energy = 4.8
+omni_range = 30.0
+
+[node name="PracticalHill" type="OmniLight3D" parent="."]
+position = Vector3(51, 8, -48)
+light_color = Color(0.3, 0.72, 1, 1)
+light_energy = 5.2
+omni_range = 34.0
+shadow_enabled = true
+
+[node name="Asphalt" type="StaticBody3D" parent="."]
+position = Vector3(-40, -0.25, 0)
+metadata/surface_id = "asphalt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Asphalt"]
+shape = SubResource("BoxShape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Asphalt"]
+mesh = SubResource("BoxMesh_ground")
+material_override = SubResource("Material_asphalt")
+
+[node name="Gravel" type="StaticBody3D" parent="."]
+position = Vector3(40, -0.25, 0)
+metadata/surface_id = "gravel"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gravel"]
+shape = SubResource("BoxShape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gravel"]
+mesh = SubResource("BoxMesh_ground")
+material_override = SubResource("Material_gravel")
+
+[node name="SurfaceZones" type="Node3D" parent="."]
+
+[node name="Sand" type="Area3D" parent="SurfaceZones"]
+position = Vector3(10, 0.025, 32)
+collision_layer = 1
+collision_mask = 0
+metadata/surface_id = "sand"
+
+[node name="Collision" type="CollisionShape3D" parent="SurfaceZones/Sand"]
+shape = SubResource("BoxShape_surface_patch")
+
+[node name="Mesh" type="MeshInstance3D" parent="SurfaceZones/Sand"]
+mesh = SubResource("BoxMesh_surface_patch")
+material_override = SubResource("Material_sand")
+
+[node name="Snow" type="Area3D" parent="SurfaceZones"]
+position = Vector3(27, 0.025, 32)
+collision_layer = 1
+collision_mask = 0
+metadata/surface_id = "snow"
+
+[node name="Collision" type="CollisionShape3D" parent="SurfaceZones/Snow"]
+shape = SubResource("BoxShape_surface_patch")
+
+[node name="Mesh" type="MeshInstance3D" parent="SurfaceZones/Snow"]
+mesh = SubResource("BoxMesh_surface_patch")
+material_override = SubResource("Material_snow")
+
+[node name="Ice" type="Area3D" parent="SurfaceZones"]
+position = Vector3(44, 0.025, 32)
+collision_layer = 1
+collision_mask = 0
+metadata/surface_id = "ice"
+
+[node name="Collision" type="CollisionShape3D" parent="SurfaceZones/Ice"]
+shape = SubResource("BoxShape_surface_patch")
+
+[node name="Mesh" type="MeshInstance3D" parent="SurfaceZones/Ice"]
+mesh = SubResource("BoxMesh_surface_patch")
+material_override = SubResource("Material_ice")
+
+[node name="ShallowWater" type="Area3D" parent="SurfaceZones"]
+position = Vector3(61, 0.025, 32)
+collision_layer = 1
+collision_mask = 0
+metadata/surface_id = "shallow_water"
+
+[node name="Collision" type="CollisionShape3D" parent="SurfaceZones/ShallowWater"]
+shape = SubResource("BoxShape_surface_patch")
+
+[node name="Mesh" type="MeshInstance3D" parent="SurfaceZones/ShallowWater"]
+mesh = SubResource("BoxMesh_surface_patch")
+material_override = SubResource("Material_water")
+
+[node name="TerrainFeatures" type="Node3D" parent="."]
+
+[node name="JumpRamp" type="StaticBody3D" parent="TerrainFeatures"]
+position = Vector3(24, 1.05, -18)
+rotation = Vector3(0.15708, 0, 0)
+metadata/surface_id = "asphalt"
+
+[node name="Collision" type="CollisionShape3D" parent="TerrainFeatures/JumpRamp"]
+shape = SubResource("BoxShape_ramp")
+
+[node name="Mesh" type="MeshInstance3D" parent="TerrainFeatures/JumpRamp"]
+mesh = SubResource("BoxMesh_ramp")
+material_override = SubResource("Material_ramp")
+
+[node name="Bumps" type="StaticBody3D" parent="TerrainFeatures"]
+metadata/surface_id = "asphalt"
+
+[node name="Bump1Collision" type="CollisionShape3D" parent="TerrainFeatures/Bumps"]
+position = Vector3(50, 0.14, -8)
+shape = SubResource("BoxShape_bump")
+
+[node name="Bump1" type="MeshInstance3D" parent="TerrainFeatures/Bumps"]
+position = Vector3(50, 0.14, -8)
+mesh = SubResource("BoxMesh_bump")
+material_override = SubResource("Material_ramp")
+
+[node name="Bump2Collision" type="CollisionShape3D" parent="TerrainFeatures/Bumps"]
+position = Vector3(50, 0.14, -12)
+shape = SubResource("BoxShape_bump")
+
+[node name="Bump2" type="MeshInstance3D" parent="TerrainFeatures/Bumps"]
+position = Vector3(50, 0.14, -12)
+mesh = SubResource("BoxMesh_bump")
+material_override = SubResource("Material_ramp")
+
+[node name="DownhillCourse" type="Node3D" parent="TerrainFeatures"]
+
+[node name="Climb" type="StaticBody3D" parent="TerrainFeatures/DownhillCourse"]
+position = Vector3(60, 1.85, -40)
+rotation = Vector3(0.139626, 0, 0)
+metadata/surface_id = "asphalt"
+
+[node name="Collision" type="CollisionShape3D" parent="TerrainFeatures/DownhillCourse/Climb"]
+shape = SubResource("BoxShape_hill_long")
+
+[node name="Mesh" type="MeshInstance3D" parent="TerrainFeatures/DownhillCourse/Climb"]
+mesh = SubResource("BoxMesh_hill_long")
+material_override = SubResource("Material_ramp")
+
+[node name="Crest" type="StaticBody3D" parent="TerrainFeatures/DownhillCourse"]
+position = Vector3(51, 3.52, -57)
+metadata/surface_id = "asphalt"
+
+[node name="Collision" type="CollisionShape3D" parent="TerrainFeatures/DownhillCourse/Crest"]
+shape = SubResource("BoxShape_hill_platform")
+
+[node name="Mesh" type="MeshInstance3D" parent="TerrainFeatures/DownhillCourse/Crest"]
+mesh = SubResource("BoxMesh_hill_platform")
+material_override = SubResource("Material_ramp")
+
+[node name="DescentTurnA" type="StaticBody3D" parent="TerrainFeatures/DownhillCourse"]
+position = Vector3(41.54, 2.67, -43.15)
+rotation = Vector3(0.122173, -0.20944, 0)
+metadata/surface_id = "asphalt"
+
+[node name="Collision" type="CollisionShape3D" parent="TerrainFeatures/DownhillCourse/DescentTurnA"]
+shape = SubResource("BoxShape_hill_curve")
+
+[node name="Mesh" type="MeshInstance3D" parent="TerrainFeatures/DownhillCourse/DescentTurnA"]
+mesh = SubResource("BoxMesh_hill_curve")
+material_override = SubResource("Material_ramp")
+
+[node name="DescentTurnB" type="StaticBody3D" parent="TerrainFeatures/DownhillCourse"]
+position = Vector3(37.13, 0.97, -29.96)
+rotation = Vector3(0.122173, -0.436332, 0)
+metadata/surface_id = "asphalt"
+
+[node name="Collision" type="CollisionShape3D" parent="TerrainFeatures/DownhillCourse/DescentTurnB"]
+shape = SubResource("BoxShape_hill_curve")
+
+[node name="Mesh" type="MeshInstance3D" parent="TerrainFeatures/DownhillCourse/DescentTurnB"]
+mesh = SubResource("BoxMesh_hill_curve")
+material_override = SubResource("Material_ramp")
+
+[node name="HillLabel" type="Label3D" parent="TerrainFeatures/DownhillCourse"]
+position = Vector3(51, 6.2, -57)
+text = "HILL LAB · CLIMB → HAIRPIN → DESCENT"
+font_size = 56
+outline_size = 9
+billboard = 1
+modulate = Color(0.42, 0.86, 1, 1)
+
+[node name="BrakeLabel" type="Label3D" parent="TerrainFeatures/DownhillCourse"]
+position = Vector3(33, 2.8, -20)
+text = "BRAKE + TURN"
+font_size = 52
+outline_size = 9
+billboard = 1
+modulate = Color(1, 0.65, 0.3, 1)
+
+[node name="Boundaries" type="StaticBody3D" parent="."]
+
+[node name="SideLeftCollision" type="CollisionShape3D" parent="Boundaries"]
+position = Vector3(-80, 0.55, 0)
+shape = SubResource("BoxShape_side_wall")
+
+[node name="SideLeft" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(-80, 0.55, 0)
+mesh = SubResource("BoxMesh_side_wall")
+material_override = SubResource("Material_barrier")
+
+[node name="SideRightCollision" type="CollisionShape3D" parent="Boundaries"]
+position = Vector3(80, 0.55, 0)
+shape = SubResource("BoxShape_side_wall")
+
+[node name="SideRight" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(80, 0.55, 0)
+mesh = SubResource("BoxMesh_side_wall")
+material_override = SubResource("Material_barrier")
+
+[node name="EndNorthCollision" type="CollisionShape3D" parent="Boundaries"]
+position = Vector3(0, 0.55, -90)
+shape = SubResource("BoxShape_end_wall")
+
+[node name="EndNorth" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(0, 0.55, -90)
+mesh = SubResource("BoxMesh_end_wall")
+material_override = SubResource("Material_barrier")
+
+[node name="EndSouthCollision" type="CollisionShape3D" parent="Boundaries"]
+position = Vector3(0, 0.55, 90)
+shape = SubResource("BoxShape_end_wall")
+
+[node name="EndSouth" type="MeshInstance3D" parent="Boundaries"]
+position = Vector3(0, 0.55, 90)
+mesh = SubResource("BoxMesh_end_wall")
+material_override = SubResource("Material_barrier")
+
+[node name="CourseMarkings" type="Node3D" parent="."]
+
+[node name="SurfaceDivider" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(0, 0.018, 0)
+mesh = SubResource("BoxMesh_transition")
+material_override = SubResource("Material_marking")
+
+[node name="StartLine" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(-40, 0.018, 61)
+mesh = SubResource("BoxMesh_start")
+material_override = SubResource("Material_marking")
+
+[node name="GuideDash1" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(-40, 0.019, 42)
+mesh = SubResource("BoxMesh_dash")
+material_override = SubResource("Material_marking")
+
+[node name="GuideDash2" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(-40, 0.019, 22)
+mesh = SubResource("BoxMesh_dash")
+material_override = SubResource("Material_marking")
+
+[node name="GuideDash3" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(-40, 0.019, 2)
+mesh = SubResource("BoxMesh_dash")
+material_override = SubResource("Material_marking")
+
+[node name="GuideDash4" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(-40, 0.019, -18)
+mesh = SubResource("BoxMesh_dash")
+material_override = SubResource("Material_marking")
+
+[node name="SkidpadRing" type="MeshInstance3D" parent="CourseMarkings"]
+position = Vector3(-38, 0.022, -48)
+mesh = SubResource("TorusMesh_skidpad")
+material_override = SubResource("Material_marking")
+
+[node name="AsphaltLabel" type="Label3D" parent="."]
+position = Vector3(-40, 4.5, 72)
+text = "ASPHALT · FLOW LINE"
+font_size = 72
+outline_size = 10
+billboard = 1
+modulate = Color(0.53, 0.9, 1, 1)
+
+[node name="GravelLabel" type="Label3D" parent="."]
+position = Vector3(40, 4.5, 72)
+text = "GRAVEL · LOW GRIP"
+font_size = 72
+outline_size = 10
+billboard = 1
+modulate = Color(1, 0.75, 0.4, 1)
+
+[node name="SkidpadLabel" type="Label3D" parent="."]
+position = Vector3(-38, 3.5, -48)
+text = "DRIFT RING"
+font_size = 64
+outline_size = 9
+billboard = 1
+modulate = Color(0.4, 0.85, 1, 1)
+
+[node name="Kart" parent="." instance=ExtResource("2_kart")]
+position = Vector3(-40, 0.4, 68)
+
+[node name="SkidMarks" type="Node3D" parent="."]
+script = ExtResource("6_skid")
+mark_material = SubResource("Material_tire_marks")
+
+[node name="TelemetryRecorder" type="Node" parent="." node_paths=PackedStringArray("kart_path") groups=["physics_telemetry_recorder"]]
+script = ExtResource("4_recorder")
+kart_path = NodePath("../Kart")
+
+[node name="PhysicsHUD" type="CanvasLayer" parent="."]
+
+[node name="Telemetry" type="MarginContainer" parent="PhysicsHUD" node_paths=PackedStringArray("kart_path", "recorder_path")]
+offset_left = 24.0
+offset_top = 92.0
+offset_right = 454.0
+offset_bottom = 380.0
+script = ExtResource("3_hud")
+kart_path = NodePath("../../Kart")
+recorder_path = NodePath("../../TelemetryRecorder")
+
+[node name="Panel" type="PanelContainer" parent="PhysicsHUD/Telemetry"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="Margin" type="MarginContainer" parent="PhysicsHUD/Telemetry/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="PhysicsHUD/Telemetry/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PageHeader" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "DRIVE  ·  Tab — DATA"
+
+[node name="State" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "СЦЕПЛЕНИЕ · GRIP"
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.85, 0.91, 1)
+theme_override_font_sizes/font_size = 15
+text = "Стабильное сцепление — строй траекторию и сохраняй скорость."
+autowrap_mode = 2
+
+[node name="Telemetry" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.91, 0.97, 1)
+theme_override_font_sizes/font_size = 16
+text = "0.0 km/h"
+autowrap_mode = 2
+
+[node name="Flow" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "FLOW 000000   x1.00"
+
+[node name="Warning" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Чистый выход из дрифта превращает Flow в BOOST · F — использовать"
+autowrap_mode = 2
+
+[node name="WeightTransfer" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Shift/Space коротким нажатием = перенос веса, НЕ ручник"
+autowrap_mode = 2
+
+[node name="Recording" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "○ telemetry"
+
+[node name="CameraMode" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.78, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+text = "КАМЕРА CHASE · C — сменить"
+
+[node name="FeelSummary" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "FEEL · F1 — настроить"
+autowrap_mode = 2
+
+[node name="Replay" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43, 0.84, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "F5 запись · F6 последний · F7 demo"
+autowrap_mode = 2
+
+[node name="InputFrame" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "INPUT NONE · seq 0 · tick 0 · rejected 0"
+autowrap_mode = 2
+
+[node name="Controls" type="Label" parent="PhysicsHUD/Telemetry/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Tab данные · C камера · F1 ощущения · F2 погода · F3 время · F5/F6/F7 replay · H HUD"
+autowrap_mode = 2
+
+[node name="BottomFeedback" type="Control" parent="PhysicsHUD"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -142.0
+offset_right = 300.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="PhysicsHUD/BottomFeedback"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="Margin" type="MarginContainer" parent="PhysicsHUD/BottomFeedback/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="PhysicsHUD/BottomFeedback/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Rank" type="Label" parent="PhysicsHUD/BottomFeedback/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.71, 0.76, 1)
+theme_override_font_sizes/font_size = 27
+text = "STYLE RANK  D     0 / 100"
+horizontal_alignment = 1
+
+[node name="ThrottleText" type="Label" parent="PhysicsHUD/BottomFeedback/Panel/Margin/Rows"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.91, 0.97, 1)
+theme_override_font_sizes/font_size = 13
+text = "ГАЗ 0%   зелёная зона — лучший Flow"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ThrottleMeter" type="Control" parent="PhysicsHUD/BottomFeedback/Panel/Margin/Rows"]
+visible = false
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+script = ExtResource("5_throttle")
+
+[node name="SpeedGauge" type="Control" parent="PhysicsHUD"]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -232.0
+offset_top = -160.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="PhysicsHUD/SpeedGauge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="Margin" type="MarginContainer" parent="PhysicsHUD/SpeedGauge/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Rows" type="VBoxContainer" parent="PhysicsHUD/SpeedGauge/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SpeedBig" type="Label" parent="PhysicsHUD/SpeedGauge/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 2
+
+[node name="SpeedUnit" type="Label" parent="PhysicsHUD/SpeedGauge/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.78, 0.92, 1)
+theme_override_font_sizes/font_size = 14
+text = "km/h"
+horizontal_alignment = 2
+
+[node name="GearMode" type="Label" parent="PhysicsHUD/SpeedGauge/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 18
+text = "AUTO G1"
+horizontal_alignment = 2
+
+[node name="StyleCard" type="Control" parent="PhysicsHUD"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 176.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="PhysicsHUD/StyleCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="Margin" type="MarginContainer" parent="PhysicsHUD/StyleCard/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="PhysicsHUD/StyleCard/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RankBig" type="Label" parent="PhysicsHUD/StyleCard/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.71, 0.76, 1)
+theme_override_font_sizes/font_size = 32
+text = "D"
+horizontal_alignment = 1
+
+[node name="FlowScore" type="Label" parent="PhysicsHUD/StyleCard/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "FLOW 000000 x1.00"
+horizontal_alignment = 1
+
+[node name="BoostLine" type="Label" parent="PhysicsHUD/StyleCard/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "BOOST 0 / 100"
+horizontal_alignment = 1
+
+[node name="TinyHint" type="Label" parent="PhysicsHUD/StyleCard/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.66, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "C — камера · F5/F6/F7 — replay"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="WarningsPanel" type="Control" parent="PhysicsHUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="PhysicsHUD/WarningsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="Margin" type="MarginContainer" parent="PhysicsHUD/WarningsPanel/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="PhysicsHUD/WarningsPanel/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CompactState" type="Label" parent="PhysicsHUD/WarningsPanel/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.78, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "GRIP"
+
+[node name="CompactHint" type="Label" parent="PhysicsHUD/WarningsPanel/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.85, 0.91, 1)
+theme_override_font_sizes/font_size = 13
+text = "Стабильное сцепление — строй траекторию и сохраняй скорость."
+autowrap_mode = 2
+
+[node name="CompactWarning" type="Label" parent="PhysicsHUD/WarningsPanel/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+autowrap_mode = 2
+
+[node name="DrivingFeelLab" type="CanvasLayer" parent="."]
+layer = 20
+script = ExtResource("7_feel")
+
+[node name="Overlay" type="ColorRect" parent="DrivingFeelLab"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.005, 0.01, 0.02, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="DrivingFeelLab/Overlay"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -285.0
+offset_right = 310.0
+offset_bottom = 285.0
+theme_override_styles/panel = SubResource("StyleBox_feel")
+
+[node name="Margin" type="MarginContainer" parent="DrivingFeelLab/Overlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Rows" type="VBoxContainer" parent="DrivingFeelLab/Overlay/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "DRIVING FEEL LAB"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows"]
+layout_mode = 2
+text = "F1 — закрыть · сцена на паузе · изменения только локальные runtime"
+horizontal_alignment = 1
+
+[node name="Sliders" type="VBoxContainer" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Status" type="Label" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows"]
+layout_mode = 2
+text = "LOCAL LAB · canonical JSON не изменяется"
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Reset" type="Button" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows/Buttons"]
+layout_mode = 2
+text = "Reset defaults"
+
+[node name="Close" type="Button" parent="DrivingFeelLab/Overlay/Panel/Margin/Rows/Buttons"]
+layout_mode = 2
+text = "Close / F1"

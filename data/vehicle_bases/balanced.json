@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "kind": "vehicle_base",
+  "id": "balanced",
+  "display_name": "Balanced",
+  "description": "Stable and adaptable; recommended for new players.",
+  "base_stats": {"weight": 100.0, "acceleration": 16.0, "top_speed": 36.0, "grip": 1.0, "handling": 1.0, "drift": 1.0},
+  "allowed_slots": ["wheels", "power_unit"],
+  "color": "ffd45c"
+}
+

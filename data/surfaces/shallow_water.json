@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "surface",
+  "id": "shallow_water",
+  "display_name": "Shallow Water",
+  "description": "Shallow aquaplaning approximation: momentum persists while steering and braking collapse under strong drag.",
+  "modifiers": {"speed_multiplier": 0.5, "grip_multiplier": 0.2, "flow_multiplier": 0.5, "stability_multiplier": 0.22, "rolling_drag_multiplier": 4.2, "brake_multiplier": 0.22},
+  "condition_response": {"wet_grip_multiplier": 0.9, "snow_grip_multiplier": 0.7, "freeze_grip_multiplier": 0.48, "water_drag_gain": 10.0},
+  "color": "285a72"
+}

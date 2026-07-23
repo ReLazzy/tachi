@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "part",
+  "id": "grip_wheels",
+  "slot": "wheels",
+  "display_name": "Grip Wheels",
+  "description": "Stable cornering with slower Flow gain.",
+  "stat_modifiers": {"weight": 2.0, "acceleration": 0.0, "top_speed": 0.0, "grip": 0.16, "handling": 0.02, "drift": -0.14}
+}
+

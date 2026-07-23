@@ -1,0 +1,296 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/local_kart_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/presentation/kart_effects.gd" id="2_effects"]
+[ext_resource type="Script" path="res://scripts/presentation/multi_camera_rig.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/presentation/kart_audio.gd" id="4_audio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_body"]
+size = Vector3(1.2, 0.6, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_chassis"]
+albedo_color = Color(0.95, 0.12, 0.2, 1)
+metallic = 0.12
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_cabin"]
+albedo_color = Color(0.055, 0.075, 0.11, 1)
+metallic = 0.28
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.82, 0.88, 0.95, 1)
+metallic = 0.45
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.018, 0.022, 0.03, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="Mat_rim"]
+albedo_color = Color(0.66, 0.76, 0.88, 1)
+metallic = 0.82
+roughness = 0.24
+
+[sub_resource type="StandardMaterial3D" id="Mat_spoiler"]
+albedo_color = Color(0.025, 0.03, 0.04, 1)
+metallic = 0.5
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Mat_headlight"]
+albedo_color = Color(1, 0.92, 0.66, 1)
+emission_enabled = true
+emission = Color(1, 0.82, 0.48, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_tail"]
+albedo_color = Color(0.9, 0.04, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.02, 0.04, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_exhaust"]
+albedo_color = Color(0.18, 0.1, 0.05, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.06, 1)
+emission_energy_multiplier = 1.0
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="Mat_smoke"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.78, 0.84, 0.92, 0.72)
+
+[sub_resource type="BoxMesh" id="Mesh_chassis"]
+size = Vector3(1.2, 0.35, 2.0)
+
+[sub_resource type="PrismMesh" id="Mesh_nose"]
+size = Vector3(1.0, 0.2, 0.6)
+left_to_right = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_cabin"]
+size = Vector3(0.9, 0.35, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_roof"]
+size = Vector3(0.85, 0.05, 0.85)
+
+[sub_resource type="BoxMesh" id="Mesh_spoiler_wing"]
+size = Vector3(1.1, 0.06, 0.28)
+
+[sub_resource type="BoxMesh" id="Mesh_spoiler_strut"]
+size = Vector3(0.06, 0.22, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_headlight"]
+size = Vector3(0.22, 0.1, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_tail"]
+size = Vector3(1.1, 0.08, 0.05)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+height = 0.24
+top_radius = 0.28
+bottom_radius = 0.28
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="Mesh_rim"]
+size = Vector3(0.28, 0.06, 0.28)
+
+[sub_resource type="CylinderMesh" id="Mesh_exhaust"]
+height = 0.28
+top_radius = 0.05
+bottom_radius = 0.05
+
+[sub_resource type="SphereMesh" id="Mesh_smoke"]
+material = SubResource("Mat_smoke")
+radius = 0.15
+height = 0.3
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="Smoke_process"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 25.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.4
+gravity = Vector3(0, -0.6, 0)
+scale_min = 0.35
+scale_max = 0.75
+color = Color(0.82, 0.87, 0.94, 0.68)
+
+[node name="Kart" type="CharacterBody3D" groups=["local_kart"]]
+collision_layer = 2
+collision_mask = 1
+floor_stop_on_slope = false
+floor_snap_length = 0.35
+floor_max_angle = 0.785398
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("BoxShape_body")
+
+[node name="KartAudio" type="Node3D" parent="."]
+script = ExtResource("4_audio")
+
+[node name="LeanPivot" type="Node3D" parent="."]
+position = Vector3(0, 0.28, 0)
+script = ExtResource("2_effects")
+
+[node name="Chassis" type="MeshInstance3D" parent="LeanPivot"]
+mesh = SubResource("Mesh_chassis")
+material_override = SubResource("Mat_chassis")
+
+[node name="Nose" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0, 0.02, -1.15)
+rotation = Vector3(-0.785398, 0, 0)
+mesh = SubResource("Mesh_nose")
+material_override = SubResource("Mat_chassis")
+
+[node name="Cabin" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0, 0.35, 0.15)
+mesh = SubResource("Mesh_cabin")
+material_override = SubResource("Mat_cabin")
+
+[node name="Roof" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0, 0.55, 0.15)
+mesh = SubResource("Mesh_roof")
+material_override = SubResource("Mat_roof")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(-0.32, 0.06, -1.32)
+mesh = SubResource("Mesh_headlight")
+material_override = SubResource("Mat_headlight")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0.32, 0.06, -1.32)
+mesh = SubResource("Mesh_headlight")
+material_override = SubResource("Mat_headlight")
+
+[node name="HeadlightSpotL" type="SpotLight3D" parent="LeanPivot"]
+position = Vector3(-0.32, 0.15, -1.4)
+rotation = Vector3(-0.261799, 0, 0)
+light_color = Color(1, 0.87, 0.62, 1)
+light_energy = 5.5
+shadow_enabled = true
+spot_range = 28.0
+spot_angle = 38.0
+spot_attenuation = 1.2
+
+[node name="HeadlightSpotR" type="SpotLight3D" parent="LeanPivot"]
+position = Vector3(0.32, 0.15, -1.4)
+rotation = Vector3(-0.261799, 0, 0)
+light_color = Color(1, 0.87, 0.62, 1)
+light_energy = 5.5
+shadow_enabled = true
+spot_range = 28.0
+spot_angle = 38.0
+spot_attenuation = 1.2
+
+[node name="TailLight" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0, 0.12, 1.02)
+mesh = SubResource("Mesh_tail")
+material_override = SubResource("Mat_tail")
+
+[node name="ExhaustL" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(-0.32, 0.05, 1.15)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_exhaust")
+material_override = SubResource("Mat_exhaust")
+
+[node name="ExhaustR" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0.32, 0.05, 1.15)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_exhaust")
+material_override = SubResource("Mat_exhaust")
+
+[node name="SpoilerWing" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0, 0.42, 0.92)
+mesh = SubResource("Mesh_spoiler_wing")
+material_override = SubResource("Mat_spoiler")
+
+[node name="SpoilerStrutL" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(-0.48, 0.3, 0.92)
+mesh = SubResource("Mesh_spoiler_strut")
+material_override = SubResource("Mat_spoiler")
+
+[node name="SpoilerStrutR" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0.48, 0.3, 0.92)
+mesh = SubResource("Mesh_spoiler_strut")
+material_override = SubResource("Mat_spoiler")
+
+[node name="WheelFL" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(-0.55, -0.02, -0.68)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+material_override = SubResource("Mat_wheel")
+
+[node name="RimFL" type="MeshInstance3D" parent="LeanPivot/WheelFL"]
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Mat_rim")
+
+[node name="WheelFR" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0.55, -0.02, -0.68)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+material_override = SubResource("Mat_wheel")
+
+[node name="RimFR" type="MeshInstance3D" parent="LeanPivot/WheelFR"]
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Mat_rim")
+
+[node name="WheelRL" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(-0.55, -0.02, 0.72)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+material_override = SubResource("Mat_wheel")
+
+[node name="RimRL" type="MeshInstance3D" parent="LeanPivot/WheelRL"]
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Mat_rim")
+
+[node name="WheelRR" type="MeshInstance3D" parent="LeanPivot"]
+position = Vector3(0.55, -0.02, 0.72)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_wheel")
+material_override = SubResource("Mat_wheel")
+
+[node name="RimRR" type="MeshInstance3D" parent="LeanPivot/WheelRR"]
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Mat_rim")
+
+[node name="SmokeL" type="GPUParticles3D" parent="LeanPivot"]
+position = Vector3(-0.55, -0.05, 0.72)
+emitting = false
+amount = 28
+lifetime = 0.7
+randomness = 0.35
+local_coords = false
+process_material = SubResource("Smoke_process")
+draw_pass_1 = SubResource("Mesh_smoke")
+
+[node name="SmokeR" type="GPUParticles3D" parent="LeanPivot"]
+position = Vector3(0.55, -0.05, 0.72)
+emitting = false
+amount = 28
+lifetime = 0.7
+randomness = 0.35
+local_coords = false
+process_material = SubResource("Smoke_process")
+draw_pass_1 = SubResource("Mesh_smoke")
+
+[node name="SurfaceRay" type="RayCast3D" parent="."]
+position = Vector3(0, 0.65, 0)
+target_position = Vector3(0, -1.8, 0)
+enabled = true
+collide_with_areas = true
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target_path")]
+position = Vector3(0, 2.5, 6.2)
+current = true
+fov = 70.0
+script = ExtResource("3_camera")
+target_path = NodePath("..")

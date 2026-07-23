@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "part",
+  "id": "drift_wheels",
+  "slot": "wheels",
+  "display_name": "Drift Wheels",
+  "description": "A freer slide and faster Flow at the cost of grip.",
+  "stat_modifiers": {"weight": -1.0, "acceleration": 0.0, "top_speed": 0.0, "grip": -0.14, "handling": 0.04, "drift": 0.18}
+}
+

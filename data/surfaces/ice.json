@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "surface",
+  "id": "ice",
+  "display_name": "Ice",
+  "description": "Near-frictionless frozen practice surface that preserves momentum.",
+  "modifiers": {"speed_multiplier": 0.98, "grip_multiplier": 0.14, "flow_multiplier": 1.15, "stability_multiplier": 0.18, "rolling_drag_multiplier": 0.7, "brake_multiplier": 0.16},
+  "condition_response": {"wet_grip_multiplier": 0.72, "snow_grip_multiplier": 0.82, "freeze_grip_multiplier": 0.72, "water_drag_gain": 2.0},
+  "color": "386277"
+}

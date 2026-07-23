@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "kind": "vehicle_base",
+  "id": "light",
+  "display_name": "Light",
+  "description": "Quick acceleration and agile steering; lower top speed and stability.",
+  "base_stats": {"weight": 82.0, "acceleration": 19.0, "top_speed": 32.0, "grip": 0.94, "handling": 1.18, "drift": 1.08},
+  "allowed_slots": ["wheels", "power_unit"],
+  "color": "74d9ff"
+}
+

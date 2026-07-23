@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "part",
+  "id": "sprint_engine",
+  "slot": "power_unit",
+  "display_name": "Sprint Engine",
+  "description": "Strong acceleration with a lower maximum speed.",
+  "stat_modifiers": {"weight": -1.0, "acceleration": 3.0, "top_speed": -3.0, "grip": 0.0, "handling": 0.02, "drift": 0.0}
+}
+

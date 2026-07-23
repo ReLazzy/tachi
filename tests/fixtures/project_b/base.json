@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "heavy",
+  "display_name": "Heavy",
+  "color": "ff735e",
+  "description": "Project B base fixture.",
+  "base_stats": {"weight": 128.0, "acceleration": 12.5, "top_speed": 41.0, "grip": 1.08, "handling": 0.76, "drift": 0.82}
+}
+

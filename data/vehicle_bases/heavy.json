@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "kind": "vehicle_base",
+  "id": "heavy",
+  "display_name": "Heavy",
+  "description": "High speed and stability; slower acceleration and turning.",
+  "base_stats": {"weight": 128.0, "acceleration": 12.5, "top_speed": 41.0, "grip": 1.08, "handling": 0.76, "drift": 0.82},
+  "allowed_slots": ["wheels", "power_unit"],
+  "color": "ff735e"
+}
+

@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "kind": "surface",
+  "id": "gravel",
+  "display_name": "Gravel",
+  "description": "Loose surface with reduced speed, grip, and Flow.",
+  "modifiers": {"speed_multiplier": 0.82, "grip_multiplier": 0.78, "flow_multiplier": 0.9, "stability_multiplier": 0.82, "rolling_drag_multiplier": 1.55, "brake_multiplier": 0.78},
+  "condition_response": {"wet_grip_multiplier": 0.86, "snow_grip_multiplier": 0.72, "freeze_grip_multiplier": 0.55, "water_drag_gain": 5.0},
+  "color": "67584a"
+}

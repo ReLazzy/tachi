@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "drift_wheels",
+  "slot": "wheels",
+  "display_name": "Drift Wheels",
+  "description": "Project A part fixture.",
+  "stat_modifiers": {"weight": 0, "acceleration": 0, "top_speed": 0, "grip": -0.14, "handling": 0.04, "drift": 0.18}
+}
+

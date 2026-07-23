@@ -1,0 +1,8 @@
+{
+  "format_version": 1,
+  "id": "gravel",
+  "display_name": "Gravel",
+  "modifiers": {"speed_multiplier": 0.82, "grip_multiplier": 0.78, "drift_flow_multiplier": 0.9, "stability_multiplier": 0.9},
+  "readability": {"color": "#a89060"}
+}
+

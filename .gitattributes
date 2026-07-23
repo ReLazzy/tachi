@@ -1,0 +1,14 @@
+# Keep Godot text resources and scripts stable across platforms.
+* text=auto eol=lf
+
+# Do not attempt text conversion for common binary assets.
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.glb binary
+*.fbx binary
