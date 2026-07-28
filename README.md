@@ -1,52 +1,63 @@
 # Tachi
 
-This repository contains the active Godot project. `../tachi` and `../tachi2`
-remain read-only historical references and are not runtime dependencies.
+Tachi is a LAN-first arcade kart racer built on Godot 4.7.1. It aims for
+readable, "fun karting with drift" handling over simulation fidelity: short
+sessions with friends, self-hosted play, modular vehicle builds, and a
+pixel-art / low-poly mixed-media look. Scenes are the authoring layer;
+gameplay rules and content live in versioned, hashed data.
 
-The project currently contains a cache-independent Godot 4.7.1 foundation,
-canonical base/part/surface data, and the first playable hybrid-physics laboratory.
-The kart uses one continuous axle/slip model with combined rear grip, solid-axle
-inside-wheel unloading, derived grip/slide/recovery/airborne states, DMC-style Flow
-ranks, clean-exit boost rewards, seven physical surfaces, and deeply validated solo
-Input Replay v4 with v1/v2/v3 import. Keyboard, gamepad and replay feed one strict
-project-owned sequenced InputFrame v3, including clutch, handbrake and direction
-intents. Networking, host pair-collision
-integration, advanced suspension response, and full route content remain gated by
-[TEST_MATRIX.md](TEST_MATRIX.md).
-The current 160×180 m practice space includes a marked drift ring, seven material
-surfaces with visible wheelspin/inertial slip differences, an accessible ramp,
-climb/hairpin/turning descent and bumps, visible rain/snow/clouds, changing sky and
-weather/time lighting, boundaries, headlights, practical lights, tire smoke/marks,
-wheel motion, and four presentation-only cameras.
+## What's playable today
 
-Run the current foundation:
+A local vehicle and drift laboratory. One deterministic 60 Hz pure planar
+kart model powers the controller, tests and replay:
+
+- RWD axle/slip model with combined rear grip, solid-axle inside-wheel
+  unloading and derived GRIP / ROTATION / CONTROLLED_SLIDE / OVERROTATION /
+  AIRBORNE states.
+- Full `R ↔ N ↔ 1..6` sequential gearbox, dynamic assisted clutch, engine
+  braking, redline / money-shift, longitudinal weight transfer, air control
+  with a one-shot flip charge and keyboard input smoothing.
+- Seven physical surfaces (asphalt, gravel, mud, sand, packed snow, ice,
+  shallow water) with visible wheelspin and inertial slip differences,
+  weather and time-of-day lighting.
+- DMC-style Flow with D–SSS ranks, quality, combo and clean-exit boost.
+- Bounded solo Input Replay v4 with v1/v2/v3 import; runtime JSONL
+  telemetry at 10 Hz, capped per session.
+- A 160×180 m practice space with a marked drift ring, material patches,
+  accessible ramp, climb / hairpin / turning descent, bumps, boundaries,
+  headlights and four cameras.
+
+Networking, host-owned pair collisions, race content and lobby flow are
+gated by [TEST_MATRIX.md](TEST_MATRIX.md). Live area status:
+[docs/STATUS.md](docs/STATUS.md).
+
+## Run
 
 ```sh
 godot --path .
 ```
 
-Drive with WASD, arrow keys, or a gamepad. **Space** acts as a single
-"drift button" — a short tap fires the weight-transfer impulse for drift entry,
-holding it past ~150 ms gradually applies the handbrake. **F** spends earned
-boost. The transmission is a single sequence **R ↔ N ↔ 1 ↔ 2 ↔ … ↔ 6**: **Q**
-walks toward R and **E** walks toward 6. Tap S while stopped and the car
-auto-drops through N into R; tap W in R and it walks back through N into 1.
-The transmission defaults to AUTO; press **F4** to toggle into MANUAL when you
-want to hold gears yourself. In first gear near rest, hold W+S for a rear-wheel
-burnout and release S in the green HUD window for a short prepared launch. Press
-F1 to open the local driving-feel panel, Tab to toggle the DATA telemetry
-overlay, H to hide/restore all gameplay HUD, R to reset, F2 to cycle weather,
-F3 to cycle time of day, and C to cycle cameras. Cross material
-patches to compare asphalt, gravel, sand, snow, ice and shallow water. The
-style rank and contextual throttle guide are bottom-centered; the throttle target
-appears only during physical drift entry/hold and changes with the measured kart
-state. F5 starts/stops a three-minute input recording, F6 plays the compatible last
-recording, and F7 plays the built-in demo. Replay status is shown on DATA.
-Runtime telemetry is written at 10 Hz to
-`user://telemetry/physics_latest.jsonl` (visible on DATA); each session is capped
-at 4 MiB.
+### Controls
 
-Run its clean-start test:
+- **W / A / S / D** — throttle, steer, service brake.
+- **Space** — drift button. Short tap fires the weight-transfer impulse
+  for drift entry; hold past ~150 ms to gradually apply the handbrake.
+- **Q / E** — walk the sequential gearbox toward `R` / toward `6`. Auto
+  mode still upshifts on its own; manual holds gears.
+- **F** — spend earned boost.
+- **F4** — toggle AUTO ↔ MANUAL transmission.
+- **R** — reset. **Tab** — DATA telemetry overlay. **H** — hide HUD.
+  **F1** — feel-tuning panel. **F2 / F3** — weather / time of day.
+  **C** — cycle cameras.
+- **F5 / F6 / F7** — start-stop a three-minute input recording, play the
+  last compatible recording, play the built-in demo.
+
+Auto-reverse: at rest in a forward gear, hold the brake ~0.25 s and the
+kart walks itself through N into R; mirror behaviour on throttle in R.
+In first gear near rest, hold W+S for a burnout and release S inside the
+green HUD window for a prepared launch.
+
+## Tests
 
 ```sh
 godot --headless --rendering-method gl_compatibility --path . --script tests/test_boot.gd
@@ -66,5 +77,10 @@ godot --headless --rendering-method gl_compatibility --path . --script tests/tes
 godot --headless --rendering-method gl_compatibility --path . --script tests/test_hud.gd
 ```
 
+## Documentation
+
 Start with the [current status](docs/STATUS.md), [roadmap](docs/ROADMAP.md),
-[project decisions](docs/DECISIONS.md), and [documentation index](docs/README.md).
+[product vision](docs/PRODUCT.md), [architecture](docs/ARCHITECTURE.md),
+[gameplay](docs/GAMEPLAY.md) and the full [documentation index](docs/README.md).
+Repository-level verification is in [TEST_MATRIX.md](TEST_MATRIX.md); known
+limitations in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
